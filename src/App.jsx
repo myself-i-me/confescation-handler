@@ -8,8 +8,8 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Anthro />} />
-        <Route path="/avengers" element={<KeywordBlitzGame />} />
+        <Route path="/" element={<KeywordBlitzGame />} />
+        <Route path="/avengers" element={<Anthro />} />
       </Routes>
     </>
   )
