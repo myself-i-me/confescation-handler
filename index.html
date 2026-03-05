@@ -8,6 +8,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function() {
+        var redirect = sessionStorage.getItem('redirect');
+        if (redirect) {
+          sessionStorage.removeItem('redirect');
+          var base = '/confescation-handler';
+          var path = redirect.startsWith(base) ? redirect.slice(base.length) : redirect;
+          if (path && path !== '/') {
+            history.replaceState(null, '', base + path);
+          }
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
